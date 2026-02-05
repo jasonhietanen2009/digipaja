@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digipaja – Tyylikkäät verkkosivut yrityksille</title>
+  <meta name="description" content="Digipaja tekee yksinkertaisia ja tyylikkäitä verkkosivuja pienille yrityksille. Hinta neuvoteltavissa." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #22d3ee; /* cyan */
+      --accent-2: #38bdf8; /* sky */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(56,189,248,.15), transparent),
+        radial-gradient(700px 400px at 10% 10%, rgba(34,211,238,.12), transparent),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { font-weight: 900; letter-spacing: .6px; font-size: 1.4rem; }
+    nav a { margin-left: 18px; color: var(--text); opacity: .85; font-weight: 600; }
+    nav a:hover { opacity: 1; }
+
+    .hero { padding: 88px 0 64px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(34,211,238,.25), rgba(56,189,248,.25));
+      color: var(--accent);
+      font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .5px;
+    }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1.1; margin: 18px 0; }
+    .lead { color: var(--muted); max-width: 540px; font-size: 1.05rem; }
+    .cta { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 22px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(56,189,248,.25), rgba(56,189,248,.05));
+      color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    .btn.secondary { background: transparent; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px; padding: 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.25);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px rgba(0,0,0,.35);
+    }
+    section { padding: 40px 0; }
+    h2 { margin: 0 0 14px; font-size: 1.8rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    ul { padding-left: 18px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.1); margin-top: 48px; padding-top: 24px; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .small { color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      nav { display: flex; gap: 14px; }
+    }
+  </style>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #tietosuoja { display:none; }
+  </style>
+  <!-- GSAP -->
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1020;z-index:9999;">
+    <div style="width:48px;height:48px;border:4px solid rgba(255,255,255,.2);border-top-color:#38bdf8;border-radius:50%;animation:spin 1s linear infinite;"></div>
+  </div>
+  <div class="container">
+    <header>
+      <div class="logo" aria-label="Digipaja logo" style="display:flex;align-items:center;gap:10px;"><svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect x="2" y="2" width="32" height="32" rx="10" fill="url(#g)"/><path d="M11 23V13h6.2c2.8 0 4.8 2 4.8 5s-2 5-4.8 5H11zm3-3h3.1c1.2 0 2-.9 2-2s-.8-2-2-2H14v4z" fill="#0b1020"/></svg><span style="font-weight:900;letter-spacing:.6px;font-size:1.4rem;">Digipaja</span></div>
+      <nav>
+        <a href="#palvelut">Palvelut</a>
+        <a href="#hinnoittelu">Hinnoittelu</a>
+        <a href="#yhteys">Yhteys</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge">Verkkosivut pienille yrityksille</span>
+        <h1>Yksinkertaiset ja tyylikkäät verkkosivut</h1>
+        <p class="lead">Teen selkeitä, nopeita ja modernin näköisiä verkkosivuja pienille yrityksille. Hinta on neuvoteltavissa ja sivujen vastuu siirtyy yritykselle oston jälkeen.</p>
+        <div class="cta">
+          <a class="btn" href="#yhteys">Ota yhteyttä</a>
+          <a class="btn secondary" href="#palvelut">Katso palvelut</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Miksi Digipaja?</h2>
+<ul>
+  <li>Selkeä ja ammattimainen ilme</li>
+  <li>Nopea toimitus</li>
+  <li>Neuvoteltava ja edullinen hinta</li>
+  <li>Kaikki tiedostot ja täysi omistajuus asiakkaalle</li>
+  <li>Tukee nuorta suomalaista yrittäjyyttä</li>
+</ul>    
+        </ul>
+      </div>
+    </section>
+
+    <section id="palvelut">
+      <h2>Palvelut</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Yrityksen verkkosivut</h3>
+          <p class="small">1–5 sivua, moderni ulkoasu, mobiiliystävällinen.</p>
+        </div>
+        <div class="card">
+          <h3>Yksisivuinen sivusto</h3>
+          <p class="small">Kevyt ja tehokas ratkaisu pienelle yritykselle.</p>
+        </div>
+        <div class="card">
+          <h3>Päivitykset & tuki</h3>
+          <p class="small">Sovittavissa erikseen tarpeen mukaan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mitä-asiakas-ostaa">
+      <h2>Mitä asiakas ostaa</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Sisältyy projektiin</h3>
+          <ul class="small">
+            <li>Valmis verkkosivusto (yleensä 1–5 sivua)</li>
+            <li>Moderni ja mobiiliystävällinen ulkoasu</li>
+            <li>Perusrakenne ja selkeä navigaatio</li>
+            <li>Yhteystiedot ja toimivat linkit</li>
+            <li>Kaikki tiedostot ja täysi omistajuus</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ei sisälly automaattisesti</h3>
+          <ul class="small">
+            <li>Domain ja webhotelli</li>
+            <li>Jatkuva ylläpito tai päivitykset</li>
+            <li>Laajat tekstisisällöt tai käännökset</li>
+            <li>Jatkokehitys luovutuksen jälkeen</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lisäpalvelut</h3>
+          <p class="small">Kaikki lisätoiveet ja jatkokehitys ovat mahdollisia erillisestä sopimuksesta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hinnoittelu">
+      <h2>Hinnoittelu</h2>
+      <div class="card">
+        <p><strong>Hinta on neuvoteltavissa</strong> ja määräytyy projektin laajuuden mukaan. Jokainen sivusto tehdään asiakkaan tarpeiden mukaan.</p>
+      </div>
+    </section>
+
+    <section id="oikeudellinen">
+      <h2>Oikeudellinen huomio</h2>
+      <div class="card">
+        <p class="small">
+          Kun verkkosivuprojekti on valmis ja maksu suoritettu, sivuston omistajuus ja vastuu siirtyvät kokonaisuudessaan asiakkaalle.
+          Digipaja ei vastaa sivuston käytöstä, sisällöstä, tietoturvasta tai mahdollisista jatkokehityksistä luovutuksen jälkeen,
+          ellei erikseen kirjallisesti toisin sovita.
+        </p>
+      </div>
+    </section>
+
+    <section id="yhteys">
+      <h2>Yhteys</h2>
+      <div class="contact">
+        <div class="card">
+          <p><strong>Jason Hietanen</strong></p>
+          <p>Puhelin: <a href="tel:+358442308805">+358 44 230 8805</a></p>
+          <p>Sähköposti: <a href="mailto:jason.hietanen2009@gmail.com">jason.hietanen2009@gmail.com</a></p>
+        </div>
+        <div class="card">
+          <p class="small">Ota yhteyttä ja kerro lyhyesti yrityksestäsi ja millaiset sivut tarvitset.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="domain">
+      <h2>Domain ja julkaisu</h2>
+      <div class="card">
+        <p class="small">
+          Asiakas voi käyttää omaa domainia (esim. yritys.fi) tai hankkia uuden domainin haluamaltaan palveluntarjoajalta.
+          Domainin ja webhotellin kustannukset
+          eivät sisälly verkkosivuprojektin hintaan, ellei erikseen sovita.
+        </p>
+      </div>
+    </section>
+
+    <section id="tietosuoja">
+      <h2>Tietosuojaseloste</h2>
+      <div class="card">
+        <p class="small"><strong>Rekisterinpitäjä:</strong> Digipaja</p>
+        <p class="small"><strong>Yhteystiedot:</strong> jason.hietanen2009@gmail.com</p>
+        <p class="small"><strong>Käsiteltävät tiedot:</strong> Nimi, sähköpostiosoite, puhelinnumero ja viestin sisältö, jotka asiakas toimittaa ottaessaan yhteyttä.</p>
+        <p class="small"><strong>Käyttötarkoitus:</strong> Yhteydenottoihin vastaaminen, asiakassuhteen hoitaminen ja palveluiden tarjoaminen.</p>
+        <p class="small"><strong>Tietojen säilytys:</strong> Tietoja säilytetään vain niin kauan kuin se on tarpeellista asian hoitamiseksi tai lain edellyttämällä tavalla.</p>
+        <p class="small"><strong>Tietojen luovutus:</strong> Tietoja ei luovuteta kolmansille osapuolille ilman lakisääteistä velvoitetta.</p>
+        <p class="small"><strong>Rekisteröidyn oikeudet:</strong> Asiakkaalla on oikeus tarkistaa, oikaista tai pyytää poistamaan häntä koskevat tiedot ottamalla yhteyttä rekisterinpitäjään.</p>
+      </div>
+    </section>
+
+        <section>
+      <a href="#" id="togglePrivacy" class="small">Tietosuojaseloste</a>
+    </section>
+
+    <footer class="small">
+      <p>© <span id="year"></span> Digipaja</p>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Preloader hide
+    window.addEventListener('load', () => {
+      const p = document.getElementById('preloader');
+      p.style.opacity = '0';
+      setTimeout(() => p.remove(), 400);
+    });
+
+    // Toggle privacy policy
+    const toggle = document.getElementById('togglePrivacy');
+    const privacy = document.getElementById('tietosuoja');
+    toggle.addEventListener('click', e => {
+      e.preventDefault();
+      const open = privacy.style.display === 'block';
+      privacy.style.display = open ? 'none' : 'block';
+      if (!open) privacy.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // GSAP animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('header', {
+      y: -40,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out'
+    });
+
+    gsap.from('.hero h1', {
+      y: 30,
+      opacity: 0,
+      duration: 0.9,
+      delay: 0.2
+    });
+
+    gsap.from('.hero .lead', {
+      y: 20,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.4
+    });
+
+    gsap.from('.cta .btn', {
+      opacity: 0,
+      y: 20,
+      duration: 0.6,
+      stagger: 0.15,
+      delay: 0.6
+    });
+
+    gsap.utils.toArray('section').forEach(section => {
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 85%',
+        },
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        ease: 'power2.out'
+      });
+    });
+
+    if (window.innerWidth < 768) {
+      gsap.globalTimeline.timeScale(1.1);
+    }
+
+    gsap.from('.card', {
+      scrollTrigger: {
+        trigger: '.card',
+        start: 'top 90%'
+      },
+      opacity: 0,
+      y: 30,
+      duration: 0.6,
+      stagger: 0.1
+    });
+  </script>
+</body>
+</html>
